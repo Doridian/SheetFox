@@ -377,8 +377,9 @@ server.requestTimeout = 0;
 server.listen(listenPort, listenHost, () => {
   console.log(`SheetFox listening on ${listenHost}:${listenPort} (static ${STATIC_DIR}, data ${DATA_LIBRARY})`);
 });
-for (const sig of ['SIGINT', 'SIGTERM'] as const)
-  process.on(sig, () => {
-    server.close();
-    process.exit(0);
-  });
+function shutdown(): void {
+  server.close();
+  process.exit(0);
+}
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);

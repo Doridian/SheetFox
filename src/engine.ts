@@ -399,8 +399,9 @@ export class SheetEngine {
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* Validation (used by the ingester's repair loop and `npm run validate`) */
+/* ------------------------------------------------------------------
+ * Validation (used by the ingester's repair loop and `npm run validate`)
+ * ------------------------------------------------------------------ */
 
 export interface Issue {
   path: string;
@@ -570,8 +571,9 @@ export function validateSheet(sheet: SheetBody): Issue[] {
   return issues;
 }
 
-/* ------------------------------------------------------------------ */
-/* Formatting */
+/* ------------------------------------------------------------------
+ * Formatting
+ * ------------------------------------------------------------------ */
 
 const SI_SMALLEST = [1e-15, 'f'] as const;
 const SI = [
